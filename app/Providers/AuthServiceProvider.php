@@ -67,44 +67,8 @@ class AuthServiceProvider extends \Illuminate\Auth\AuthServiceProvider
         });
 
         // Accès au module de gestion du recrutement (CKDev Gender Norms)
-        Gate::define('manage-recruitment', function (User $user) {
-            if ($user->isQuizCandidateOnly()) {
-                return false;
-            }
-
-            if ($user->email === 'ronaldoagbohou@gmail.com' || $user->hasAdminAccess()) {
-                return true;
-            }
-
-            if ($user->hasRole('manager') || strtolower(trim((string) $user->role)) === 'manager') {
-                return true;
-            }
-
-            try {
-                return $user->hasAnyPermission([
-                    'view recruitment_applications',
-                    'edit recruitment_applications',
-                    'manage recruitment_management',
-                ]);
-            } catch (\Throwable) {
-                return false;
-            }
-        });
-
-        Gate::define('admin-recruitment', function (User $user) {
-            if ($user->isQuizCandidateOnly()) {
-                return false;
-            }
-
-            if ($user->email === 'ronaldoagbohou@gmail.com' || $user->hasAdminAccess()) {
-                return true;
-            }
-
-            try {
-                return $user->hasPermissionTo('manage recruitment_settings');
-            } catch (\Throwable) {
-                return false;
-            }
-        });
+        // Restriction de rôle retirée : tout utilisateur ProJA authentifié a accès.
+        Gate::define('manage-recruitment', fn (User $user) => true);
+        Gate::define('admin-recruitment', fn (User $user) => true);
     }
 }

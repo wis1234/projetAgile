@@ -262,8 +262,7 @@ Route::middleware('auth')->group(function () {
     });
 
     // ─── Module de Gestion du Recrutement (CKDev Gender Norms) ───
-    Route::middleware(['can:manage-recruitment'])
-        ->prefix('recruitment-management')
+    Route::prefix('recruitment-management')
         ->name('recruitment-management.')
         ->group(function () {
             Route::get('/', [\App\Http\Controllers\Recruitment\RecruitmentDashboardController::class, 'index'])

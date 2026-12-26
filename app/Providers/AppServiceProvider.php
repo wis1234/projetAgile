@@ -31,5 +31,15 @@ class AppServiceProvider extends ServiceProvider
         if (!Gate::has('admin-only')) {
             Gate::define('admin-only', fn ($user) => $user && $user->hasAdminAccess());
         }
+
+        // Gates du module Recrutement CKDev (définies ici car AuthServiceProvider n'est pas chargé dans bootstrap/providers.php).
+        // Restriction de rôle retirée à la demande : tout utilisateur ProJA authentifié y a accès.
+        if (!Gate::has('manage-recruitment')) {
+            Gate::define('manage-recruitment', fn ($user) => (bool) $user);
+        }
+
+        if (!Gate::has('admin-recruitment')) {
+            Gate::define('admin-recruitment', fn ($user) => (bool) $user);
+        }
     }
 }

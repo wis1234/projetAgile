@@ -163,12 +163,11 @@ export default function AdminLayout({ children, immersive = false }) {
   // Compte candidat (inscrit à des quiz, sans projet) : un seul menu, « Quiz ».
   const candidateOnly = Boolean(auth?.user?.quiz_candidate_only);
   const hasAdminFlag = Boolean(auth?.user?.is_admin);
-  const canManageRecruitment = Boolean(auth?.user?.can_manage_recruitment);
   const menuLinks = useMemo(() => {
     const base = candidateOnly ? quizOnlyLinks : navLinks;
-    const withRecruitment = !candidateOnly && canManageRecruitment ? [...base, recruitmentManagementLink] : base;
+    const withRecruitment = !candidateOnly ? [...base, recruitmentManagementLink] : base;
     return hasAdminFlag ? [...withRecruitment, assistantAdminLink] : withRecruitment;
-  }, [candidateOnly, hasAdminFlag, canManageRecruitment]);
+  }, [candidateOnly, hasAdminFlag]);
   const isLinkActive = useCallback(
     (link) => (link.match ? link.match(currentUrl) : route().current(link.href.replace(/^\//, ''))),
     [currentUrl]
