@@ -260,6 +260,87 @@ Route::middleware('auth')->group(function () {
         Route::get('/recruitment/experience-levels', [\App\Http\Controllers\RecruitmentController::class, 'getExperienceLevels']);
         Route::get('/recruitment/education-levels', [\App\Http\Controllers\RecruitmentController::class, 'getEducationLevels']);
     });
+
+    // ─── Module de Gestion du Recrutement (CKDev Gender Norms) ───
+    Route::middleware(['can:manage-recruitment'])
+        ->prefix('recruitment-management')
+        ->name('recruitment-management.')
+        ->group(function () {
+            Route::get('/', [\App\Http\Controllers\Recruitment\RecruitmentDashboardController::class, 'index'])
+                ->name('dashboard');
+
+            // Candidats
+            Route::get('/candidates', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'index'])
+                ->name('candidates.index');
+            Route::get('/candidates/create', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'create'])
+                ->name('candidates.create');
+            Route::post('/candidates', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'store'])
+                ->name('candidates.store');
+            Route::get('/candidates/check-duplicates', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'checkDuplicates'])
+                ->name('candidates.check-duplicates');
+            Route::get('/candidates/{candidate}', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'show'])
+                ->name('candidates.show');
+            Route::put('/candidates/{candidate}', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'update'])
+                ->name('candidates.update');
+            Route::post('/candidates/{candidate}/assign-zone', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'assignZone'])
+                ->name('candidates.assign-zone');
+            Route::post('/candidates/{candidate}/review', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'review'])
+                ->name('candidates.review');
+            Route::delete('/candidates/{candidate}', [\App\Http\Controllers\Recruitment\RecruitmentCandidateController::class, 'destroy'])
+                ->name('candidates.destroy');
+
+            // Revue des candidatures
+            Route::get('/reviews', [\App\Http\Controllers\Recruitment\RecruitmentReviewController::class, 'index'])
+                ->name('reviews.index');
+
+            // CV et Documents
+            Route::get('/documents', [\App\Http\Controllers\Recruitment\RecruitmentDocumentController::class, 'index'])
+                ->name('documents.index');
+            Route::post('/documents', [\App\Http\Controllers\Recruitment\RecruitmentDocumentController::class, 'store'])
+                ->name('documents.store');
+            Route::get('/documents/{document}/download', [\App\Http\Controllers\Recruitment\RecruitmentDocumentController::class, 'download'])
+                ->name('documents.download');
+            Route::post('/documents/{document}/extract', [\App\Http\Controllers\Recruitment\RecruitmentDocumentController::class, 'extract'])
+                ->name('documents.extract');
+            Route::post('/documents/{document}/verify', [\App\Http\Controllers\Recruitment\RecruitmentDocumentController::class, 'verify'])
+                ->name('documents.verify');
+
+            // Messages WhatsApp
+            Route::get('/whatsapp', [\App\Http\Controllers\Recruitment\WhatsAppMessageController::class, 'index'])
+                ->name('whatsapp.index');
+            Route::post('/whatsapp/{message}/link', [\App\Http\Controllers\Recruitment\WhatsAppMessageController::class, 'linkCandidate'])
+                ->name('whatsapp.link');
+            Route::post('/whatsapp/{message}/create-candidate', [\App\Http\Controllers\Recruitment\WhatsAppMessageController::class, 'createCandidateFromMessage'])
+                ->name('whatsapp.create-candidate');
+            Route::post('/whatsapp/{message}/retry-media', [\App\Http\Controllers\Recruitment\WhatsAppMessageController::class, 'retryMedia'])
+                ->name('whatsapp.retry-media');
+
+            // Zones de recrutement & communes du Bénin
+            Route::get('/zones', [\App\Http\Controllers\Recruitment\RecruitmentZoneController::class, 'index'])
+                ->name('zones.index');
+            Route::post('/zones', [\App\Http\Controllers\Recruitment\RecruitmentZoneController::class, 'store'])
+                ->name('zones.store');
+            Route::put('/zones/{zone}', [\App\Http\Controllers\Recruitment\RecruitmentZoneController::class, 'update'])
+                ->name('zones.update');
+            Route::post('/zones/assign-communes', [\App\Http\Controllers\Recruitment\RecruitmentZoneController::class, 'assignCommunes'])
+                ->name('zones.assign-communes');
+            Route::post('/zones/communes', [\App\Http\Controllers\Recruitment\RecruitmentZoneController::class, 'storeCommune'])
+                ->name('zones.communes.store');
+
+            // Rapports & Exports Excel
+            Route::get('/reports', [\App\Http\Controllers\Recruitment\RecruitmentReportController::class, 'index'])
+                ->name('reports.index');
+            Route::get('/reports/export/candidates', [\App\Http\Controllers\Recruitment\RecruitmentReportController::class, 'exportCandidates'])
+                ->name('reports.export.candidates');
+            Route::get('/reports/export/summary', [\App\Http\Controllers\Recruitment\RecruitmentReportController::class, 'exportSummary'])
+                ->name('reports.export.summary');
+
+            // Paramètres
+            Route::get('/settings', [\App\Http\Controllers\Recruitment\RecruitmentDashboardController::class, 'settings'])
+                ->name('settings.index');
+            Route::put('/settings', [\App\Http\Controllers\Recruitment\RecruitmentDashboardController::class, 'updateSettings'])
+                ->name('settings.update');
+        });
     // Tableau de bord et profil
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/', [App\Http\Controllers\DashboardController::class, 'index']);

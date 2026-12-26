@@ -71,6 +71,29 @@ return [
     'url' => env('LIVEKIT_URL'),
 ],
 
+    // ── Meta WhatsApp Cloud API (Recruitment Management) ──
+    'whatsapp' => [
+        'enabled' => (bool) env('WHATSAPP_ENABLED', false),
+        'app_secret' => env('WHATSAPP_APP_SECRET'),
+        'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
+        'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+        'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'business_account_id' => env('WHATSAPP_BUSINESS_ACCOUNT_ID'),
+        'graph_version' => env('WHATSAPP_GRAPH_VERSION', 'v21.0'),
+        'base_url' => env('WHATSAPP_GRAPH_BASE_URL', 'https://graph.facebook.com'),
+        'webhook_signature_required' => (bool) env('WHATSAPP_SIGNATURE_REQUIRED', true),
+    ],
+
+    // ── Recruitment Document Extraction / OCR Service ──
+    'recruitment' => [
+        'extraction_enabled' => (bool) env('RECRUITMENT_EXTRACTION_ENABLED', true),
+        'extraction_url' => env('RECRUITMENT_EXTRACTION_URL'),
+        'extraction_token' => env('RECRUITMENT_EXTRACTION_TOKEN'),
+        'extraction_timeout' => (int) env('RECRUITMENT_EXTRACTION_TIMEOUT', 45),
+        'max_upload_kb' => (int) env('RECRUITMENT_MAX_UPLOAD_KB', 10240),
+        'storage_disk' => env('RECRUITMENT_STORAGE_DISK', 'local'),
+    ],
+
 
 
     // ── Assistant IA ProJA ──

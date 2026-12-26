@@ -45,6 +45,8 @@ if ($request->user()) {
         'share_discussions_by_email' => (bool) $request->user()->share_discussions_by_email,
         'quiz_candidate_only' => $request->user()->isQuizCandidateOnly(),
         'is_admin' => $request->user()->can('admin-only'),
+        'can_manage_recruitment' => $request->user()->can('manage-recruitment'),
+        'can_admin_recruitment' => $request->user()->can('admin-recruitment'),
     ];
 }
 

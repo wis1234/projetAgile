@@ -24,7 +24,7 @@ const SECTIONS_CONFIG = [
   {
     key: 'management',
     label: 'Gestion & Évaluations',
-    hrefs: ['/quizzes', '/recruitment', '/remunerations', '/subscription/plans'],
+    hrefs: ['/quizzes', '/recruitment', '/recruitment-management', '/remunerations', '/subscription/plans'],
   },
   {
     key: 'admin',

@@ -55,3 +55,13 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::put('/zoom/meetings/{meeting}/end', [ZoomMeetingController::class, 'end'])->name('api.zoom.end');
     });
 });
+
+// Meta WhatsApp Cloud API Webhook (Recruitment Management)
+Route::prefix('whatsapp')->group(function () {
+    Route::get('/webhook', [\App\Http\Controllers\Api\WhatsAppWebhookController::class, 'verify'])
+        ->middleware('throttle:60,1')
+        ->name('api.whatsapp.webhook.verify');
+    Route::post('/webhook', [\App\Http\Controllers\Api\WhatsAppWebhookController::class, 'handle'])
+        ->middleware('throttle:120,1')
+        ->name('api.whatsapp.webhook.handle');
+});
